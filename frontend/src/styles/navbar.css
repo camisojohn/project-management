@@ -1,0 +1,88 @@
+/* RESET PARA SA NAVBAR */
+.navbar * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* NAVBAR CONTAINER */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #2f323b;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+
+.logo img {
+  height: 40px;
+  border-radius: 30%;
+  transition: 0.3s;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #f7b733;
+}
+
+/* NAV ACTIONS CONTAINER */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+
+.cart-btn {
+  order: 2; /* Kasunod ang Cart */
+  font-size: 30px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.signup {
+  order: 3; /* Laging nasa dulo ang Sign Up */
+  background: #f7b733;
+  color: #000;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+/* HOVER EFFECTS */
+
+.cart-btn:hover {
+  transform: scale(1.3);
+}
+
+.signup:hover {
+  background: #ffea59;
+  transform: scale(1.05);
+}

@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&R Computer Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="promo-bar" id="promoBanner">🔥 FREE shipping on orders over ₱5,000 &nbsp;|&nbsp; Code: ARTECH10 for 10% off</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <!-- Logo + optional image -->
+    <div class="logo-wrap" onclick="goHome()">
+      <img src="logo.jpg" alt="A&R Logo" class="logo-img">
+      <div class="logo">A&<span>R</span></div>
+    </div>
+    <div class="nav-links" id="clientNav">
+      <button class="nl active" onclick="showPage('home',this)">Home</button>
+      <button class="nl" onclick="showPage('products',this)">Products</button>
+      <button class="nl" onclick="showPage('about',this)">About</button>
+      <button class="nl" onclick="showPage('faqs',this)">FAQs</button>
+      <button class="nl" onclick="showPage('contact',this)">Contact Us</button>
+    </div>
+    <div class="nav-r">
+      <div id="clientIcons" style="display:none;align-items:center;gap:.35rem;">
+        <button class="icon-btn" onclick="showPage('wishlist')" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="nbadge" id="wBadge" style="display:none">0</span>
+        </button>
+        <button class="icon-btn" onclick="showPage('cart')" title="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="nbadge" id="cBadge" style="display:none">0</span>
+        </button>
+      </div>
+      <div id="authNav"><button class="btn-signin" onclick="openAuth('signin')">Sign In / Sign Up</button></div>
+      <div id="clientProfileNav" style="display:none;align-items:center;gap:.35rem;">
+        <button class="profile-btn" onclick="showPage('profile')"><i class="fas fa-user-circle"></i><span id="profileNavName">User</span></button>
+        <button class="icon-btn" onclick="confirmLogout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+      <div id="adminProfileNav" style="display:none;align-items:center;gap:.35rem;">
+        <span style="font-size:.8rem;color:var(--accent);font-weight:700;padding:0 .4rem;display:flex;align-items:center;gap:.35rem;"><i class="fas fa-shield-alt"></i> Admin</span>
+        <button class="icon-btn" onclick="confirmLogout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ====== HOME ====== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-in">
+      <div class="hero-tag"><i class="fas fa-bolt"></i> Philippines' Trusted Tech Store</div>
+      <h1>POWERING YOUR<br><span>DIGITAL WORLD</span></h1>
+      <p>A&R Shop brings you affordable tech with the best deals online. Laptops, GPUs, peripherals, and more — delivered to your door.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="showPage('products')"><i class="fas fa-shopping-bag"></i> Shop Now</button>
+        <button class="btn-o" onclick="showPage('about')"><i class="fas fa-info-circle"></i> Learn More</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><h3>500+</h3><p>Products</p></div>
+        <div class="hstat"><h3>10K+</h3><p>Customers</p></div>
+        <div class="hstat"><h3>4.9★</h3><p>Rating</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-sec">
+    <div class="search-in">
+      <h2>Looking for something <span>A&Rmazing?</span></h2>
+      <p>Search our catalog of 500+ tech products</p>
+      <div class="sbox">
+        <input type="text" id="heroSearch" placeholder="Search laptops, GPUs, monitors, keyboards..." onkeydown="if(event.key==='Enter')heroGo()">
+        <button onclick="heroGo()"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="sec-in">
+      <div class="sec-hd">
+        <div><div class="sec-title">Featured <span>Products</span></div><div class="sec-sub">Hand-picked deals just for you</div></div>
+        <button class="see-all-btn" onclick="showPage('products')">See All →</button>
+      </div>
+      <div class="pgrid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="rev-sec">
+    <div class="sec-in">
+      <div class="sec-hd"><div><div class="sec-title">HEAR FROM PEOPLE WHO TRUST<br><span>A&R COMPUTER TRADING</span></div></div></div>
+      <div class="rev-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== PRODUCTS ====== -->
+<div class="page" id="page-products">
+  <div class="pbanner"><div class="pbanner-in"><h1>All <span style="color:var(--accent)">Products</span></h1><p>Browse our complete catalog</p></div></div>
+  <div class="pp"><div class="pp-in">
+    <div class="pp-bar">
+      <input type="text" class="si" id="prodSearch" placeholder="🔍  Search products..." oninput="renderProducts()">
+      <select class="fi" id="catFilter" onchange="renderProducts()"><option value="">All Categories</option></select>
+      <select class="fi" id="sortFilter" onchange="renderProducts()">
+        <option value="">Sort: Default</option>
+        <option value="pa">Price: Low → High</option>
+        <option value="pd">Price: High → Low</option>
+        <option value="na">Name: A–Z</option>
+        <option value="nd">Name: Z–A</option>
+      </select>
+      <select class="fi" id="priceFilter" onchange="renderProducts()">
+        <option value="">All Prices</option>
+        <option value="0-5000">Under ₱5,000</option>
+        <option value="5000-15000">₱5,000–₱15,000</option>
+        <option value="15000-30000">₱15,000–₱30,000</option>
+        <option value="30000-999999">Above ₱30,000</option>
+      </select>
+    </div>
+    <div class="res-cnt" id="resCnt"></div>
+    <div class="pgrid" id="productGrid"></div>
+  </div></div>
+</div>
+
+<!-- ====== CART ====== -->
+<div class="page" id="page-cart">
+  <div class="pbanner"><div class="pbanner-in"><h1>Your <span style="color:var(--accent)">Cart</span></h1><p>Select items to checkout</p></div></div>
+  <div class="cart-wrap"><div id="cartContent"></div></div>
+</div>
+
+<!-- ====== WISHLIST ====== -->
+<div class="page" id="page-wishlist">
+  <div class="pbanner"><div class="pbanner-in"><h1>Your <span style="color:var(--accent)">Wishlist</span></h1><p>Items saved for later</p></div></div>
+  <div class="wl-wrap"><div id="wishlistContent"></div></div>
+</div>
+
+<!-- ====== ABOUT ====== -->
+<div class="page" id="page-about">
+  <div class="pbanner"><div class="pbanner-in"><h1>About <span style="color:var(--accent)">A&R</span></h1><p>Our story and values</p></div></div>
+  <div class="about-p">
+    <div class="about-hero">
+      <div>
+        <h1>About <span>A&R</span><br>Computer<br>Trading</h1>
+        <p>A&R Computer Trading has been the Philippines' trusted source for quality tech products since 2015. We are passionate about making technology accessible and affordable for everyone.</p>
+        <p style="color:var(--text2);line-height:1.8;font-size:.9rem;margin-top:.85rem;">Our team of tech enthusiasts curates the best products from top brands worldwide, ensuring every item meets our high standards for quality, performance, and value.</p>
+      </div>
+      <div class="about-vis">🖥️</div>
+    </div>
+    <div class="acards">
+      <div class="acard"><div class="acard-icon">⚡</div><h3>Fast Delivery</h3><p>Processed within 24 hours. Same-day Metro Manila available.</p></div>
+      <div class="acard"><div class="acard-icon">🔒</div><h3>Secure Payments</h3><p>GCash, PayMaya, Credit Card, and COD accepted.</p></div>
+      <div class="acard"><div class="acard-icon">🛡️</div><h3>Warranty Guaranteed</h3><p>All products include official manufacturer warranty.</p></div>
+      <div class="acard"><div class="acard-icon">🤝</div><h3>Expert Support</h3><p>Tech team available Mon–Sat 9AM–6PM.</p></div>
+      <div class="acard"><div class="acard-icon">🏆</div><h3>Top Brands</h3><p>Authorized reseller of ASUS, MSI, Logitech, Samsung & more.</p></div>
+      <div class="acard"><div class="acard-icon">💰</div><h3>Best Prices</h3><p>Found it cheaper? We price-match competitors.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FAQ ====== -->
+<div class="page" id="page-faqs">
+  <div class="pbanner"><div class="pbanner-in"><h1>Frequently Asked <span style="color:var(--accent)">Questions</span></h1></div></div>
+  <div class="faq-p" id="faqContainer"></div>
+</div>
+
+<!-- ====== CONTACT ====== -->
+<div class="page" id="page-contact">
+  <div class="pbanner"><div class="pbanner-in"><h1>Contact <span style="color:var(--accent)">Us</span></h1><p>We'd love to hear from you</p></div></div>
+  <div class="contact-p">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get in touch<br>with our team</h2>
+        <p>Questions about a product or need help with your order? Our friendly team is here.</p>
+        <div class="cdet"><div class="cdet-icon"><i class="fas fa-map-marker-alt"></i></div><div class="cdet-text"><h4>Address</h4><p>123 Tech Street, Quezon City, Metro Manila</p></div></div>
+        <div class="cdet"><div class="cdet-icon"><i class="fas fa-phone"></i></div><div class="cdet-text"><h4>Phone</h4><p>+63 917 123 4567</p></div></div>
+        <div class="cdet"><div class="cdet-icon"><i class="fas fa-envelope"></i></div><div class="cdet-text"><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c7b4b2b7b7a8b5b387a6b5a4a8aab7b2b3a2b5e9b7af">[email&#160;protected]</a></p></div></div>
+        <div class="cdet"><div class="cdet-icon"><i class="fas fa-clock"></i></div><div class="cdet-text"><h4>Hours</h4><p>Mon–Sat: 9AM–7PM · Sun: 10AM–5PM</p></div></div>
+      </div>
+      <div class="cform">
+        <div class="fg"><label>Full Name</label><input type="text" id="cName" placeholder="Juan Dela Cruz"></div>
+        <div class="fg"><label>Email</label><input type="email" id="cEmail" placeholder="juan@email.com"></div>
+        <div class="fg"><label>Subject</label><select id="cSubject"><option>Product Inquiry</option><option>Order Status</option><option>Return & Refund</option><option>Technical Support</option><option>Other</option></select></div>
+        <div class="fg"><label>Message</label><textarea id="cMsg" rows="5" placeholder="How can we help?"></textarea></div>
+        <button class="btn-sub" onclick="sendContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PROFILE ====== -->
+<div class="page" id="page-profile">
+  <div class="pbanner"><div class="pbanner-in"><h1>My <span style="color:var(--accent)">Account</span></h1></div></div>
+  <div class="prof-p">
+    <div class="prof-hd" id="profHd"></div>
+    <div class="ptabs">
+      <button class="ptab active" onclick="switchPTab('orders',this)">Order History</button>
+      <button class="ptab" onclick="switchPTab('info',this)">Personal Info</button>
+    </div>
+    <div class="tcontent active" id="tab-orders"><div id="ordersContent"></div></div>
+    <div class="tcontent" id="tab-info"><div id="infoContent"></div></div>
+  </div>
+</div>
+
+<!-- ====== ADMIN ====== -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <aside class="admin-sb">
+      <div class="sb-group">Dashboard</div>
+      <div class="sbi active" onclick="switchAdmin('dashboard',this)"><i class="fas fa-chart-pie"></i> Overview</div>
+      <div class="sb-group">Catalog</div>
+      <div class="sbi" onclick="switchAdmin('products',this)"><i class="fas fa-box"></i> Products</div>
+      <div class="sbi" onclick="switchAdmin('categories',this)"><i class="fas fa-tags"></i> Categories</div>
+      <div class="sb-group">Sales</div>
+      <div class="sbi" onclick="switchAdmin('orders',this)"><i class="fas fa-shopping-bag"></i> Orders</div>
+      <div class="sb-group">Users</div>
+      <div class="sbi" onclick="switchAdmin('users',this)"><i class="fas fa-users"></i> Users</div>
+      <div class="sb-group">Content</div>
+      <div class="sbi" onclick="switchAdmin('reviews',this)"><i class="fas fa-star"></i> Reviews</div>
+    </aside>
+    <main class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="asec active" id="asec-dashboard">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">Welcome back, Admin 👋</h2>
+        <div class="stats-grid" id="adminStats"></div>
+        <div class="atbl-wrap">
+          <div class="atbl-hd"><h3>Recent Orders</h3></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="dashOrdersTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="asec" id="asec-products">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">Product Management</h2>
+        <div class="aform" id="prodFormWrap">
+          <h3 id="prodFormTitle">Add New Product</h3>
+          <div class="frow">
+            <div class="fg"><label>Product Name *</label><input type="text" id="ap-name" placeholder="e.g. ASUS ROG Strix G15"></div>
+            <div class="fg"><label>Category *</label><select id="ap-cat"><option value="">Select Category</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Price (₱) *</label><input type="number" id="ap-price" placeholder="22499"></div>
+            <div class="fg"><label>Old Price (₱) — optional</label><input type="number" id="ap-oldprice" placeholder="Leave empty if no discount"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Stock *</label><input type="number" id="ap-stock" placeholder="50"></div>
+            <div class="fg"><label>Badge</label><select id="ap-badge"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option><option value="hot">Hot</option></select></div>
+          </div>
+          <div class="fg"><label>Product Images (up to 3 URLs, comma-separated)</label><textarea id="ap-images" rows="2" placeholder="https://images.unsplash.com/..., https://..."></textarea></div>
+          <div class="fg"><label>Emoji Icon (fallback if no image)</label><input type="text" id="ap-icon" placeholder="💻"></div>
+          <div class="fg"><label>Short Specs (shown on card)</label><input type="text" id="ap-specs" placeholder="e.g. Intel i7 | 16GB RAM | RTX 4060"></div>
+          <div class="fg"><label>Full Description</label><textarea id="ap-desc" rows="3" placeholder="Detailed product description..."></textarea></div>
+          <div class="fg"><label>Detailed Specs (Key: Value, Key: Value — comma-separated)</label><textarea id="ap-dspecs" rows="3" placeholder="Processor: Intel Core i7, RAM: 16GB DDR5, Storage: 512GB SSD"></textarea></div>
+          <div class="fg"><label>Featured on Homepage?</label><select id="ap-feat"><option value="false">No</option><option value="true">Yes</option></select></div>
+          <input type="hidden" id="ap-id">
+          <div style="display:flex;gap:.6rem;margin-top:.35rem;">
+            <button class="btn-add" onclick="saveProduct()"><i class="fas fa-save"></i> <span id="prodSaveLbl">Add Product</span></button>
+            <button class="btn-cancel" id="prodCancelBtn" style="display:none" onclick="cancelEditProduct()">Cancel</button>
+          </div>
+        </div>
+        <div class="atbl-wrap">
+          <div class="atbl-hd">
+            <h3>All Products (<span id="prodCount">0</span>)</h3>
+            <input type="text" class="atbl-search" id="adminProdSearch" placeholder="Search products..." oninput="renderAdminProducts()">
+          </div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Badge</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="adminProdTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="asec" id="asec-categories">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">Category Management</h2>
+        <div class="aform">
+          <h3>Add New Category</h3>
+          <div class="frow">
+            <div class="fg"><label>Category Name *</label><input type="text" id="ac-name" placeholder="e.g. Gaming Laptops"></div>
+            <div class="fg"><label>Icon Emoji</label><input type="text" id="ac-icon" placeholder="💻"></div>
+          </div>
+          <button class="btn-add" onclick="saveCategory()"><i class="fas fa-plus"></i> Add Category</button>
+        </div>
+        <div class="atbl-wrap">
+          <div class="atbl-hd"><h3>All Categories</h3></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Icon</th><th>Name</th><th>Products</th><th>Actions</th></tr></thead><tbody id="adminCatTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="asec" id="asec-orders">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">Order Management</h2>
+        <div class="atbl-wrap">
+          <div class="atbl-hd">
+            <h3>All Orders (<span id="orderCount">0</span>)</h3>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
+              <input type="text" class="atbl-search" id="orderSearch" placeholder="Search by name or Order ID..." oninput="renderAdminOrders()" style="min-width:210px;">
+              <select class="atbl-search" id="orderStatusFilter" onchange="renderAdminOrders()" style="min-width:140px;">
+                <option value="">All Statuses</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Address</th><th>Date</th><th>Actions</th></tr></thead><tbody id="adminOrdersTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div class="asec" id="asec-users">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">User Management</h2>
+        <div class="atbl-wrap">
+          <div class="atbl-hd"><h3>Registered Users (<span id="userCount">0</span>)</h3></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Orders</th><th>Actions</th></tr></thead><tbody id="adminUsersTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="asec" id="asec-reviews">
+        <h2 style="margin-bottom:1.3rem;font-size:1.35rem;font-weight:800;">Review Management</h2>
+        <div class="atbl-wrap">
+          <div class="atbl-hd"><h3>All Reviews</h3></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>User</th><th>Product</th><th>Comment</th><th>Rating</th><th>Date</th><th>Actions</th></tr></thead><tbody id="adminRevTbody"></tbody></table></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ====== MODALS ====== -->
+
+<!-- PRODUCT MODAL -->
+<div class="moverlay" id="prodModal" onclick="closeOvl('prodModal',event)">
+  <div class="modal" style="max-width:650px;">
+    <button class="mclose" onclick="closeModal('prodModal')"><i class="fas fa-times"></i></button>
+    <div class="gal-main" id="galMainWrap"><img id="galMainImg" src="" alt="Product"></div>
+    <div class="gal-thumbs" id="galThumbs"></div>
+    <div class="mbody">
+      <div class="mcat" id="mCat"></div>
+      <div class="mtitle" id="mTitle"></div>
+      <div class="mdesc" id="mDesc"></div>
+      <div class="mspecs-wrap" id="mSpecsWrap"><h4>Specifications</h4><div id="mSpecs"></div></div>
+      <div class="mfoot">
+        <div class="mprice" id="mPrice"></div>
+        <div class="mfoot-btns">
+          <button class="icon-btn" id="mWishBtn" onclick="wishFromModal()" style="width:40px;height:40px;border-radius:9px;" title="Add to Wishlist"><i class="fas fa-heart"></i></button>
+          <button class="btn-cart" id="mCartBtn" onclick="cartFromModal()"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-p" id="mCheckoutBtn" onclick="cartAndCheckoutFromModal()" style="padding:.45rem .9rem;font-size:.78rem;"><i class="fas fa-bolt"></i> Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="moverlay" id="authModal" onclick="closeOvl('authModal',event)">
+  <div class="modal auth-modal">
+    <button class="mclose" onclick="closeModal('authModal')"><i class="fas fa-times"></i></button>
+    <div class="mbody">
+      <div style="text-align:center;margin-bottom:1.1rem;">
+        <div style="font-size:2rem;margin-bottom:.4rem;">🔐</div>
+        <h2 style="font-size:1.35rem;font-weight:800;">A&R Computer Trading</h2>
+        <p style="color:var(--text2);font-size:.81rem;margin-top:.28rem;">Sign in or create an account</p>
+      </div>
+      <div class="atabs">
+        <div class="atab active" id="siTab" onclick="switchAuth('signin')">Sign In</div>
+        <div class="atab" id="suTab" onclick="switchAuth('signup')">Sign Up</div>
+      </div>
+      <div class="aform-tab active" id="siForm">
+        <div class="fg"><label>Email</label><input type="email" id="siEmail" placeholder="your@email.com"></div>
+        <div class="fg"><label>Password</label><input type="password" id="siPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doSignIn()"></div>
+        <button class="btn-sub" onclick="doSignIn()">Sign In</button>
+        <p style="text-align:center;margin-top:.6rem;font-size:.75rem;color:var(--text3);">Admin: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1170757c787f5170633f727e7c">[email&#160;protected]</a> / admin123 &nbsp;|&nbsp; Client: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="056f70646b456068646c692b666a68">[email&#160;protected]</a> / user123</p>
+      </div>
+      <div class="aform-tab" id="suForm">
+        <div class="fg"><label>Full Name</label><input type="text" id="suName" placeholder="Juan Dela Cruz"></div>
+        <div class="fg"><label>Email</label><input type="email" id="suEmail" placeholder="your@email.com"></div>
+        <div class="fg"><label>Password</label><input type="password" id="suPass" placeholder="Min. 6 characters"></div>
+        <div class="fg"><label>Confirm Password</label><input type="password" id="suConfirm" placeholder="Repeat password" onkeydown="if(event.key==='Enter')doSignUp()"></div>
+        <button class="btn-sub" onclick="doSignUp()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="moverlay" id="coModal" onclick="closeOvl('coModal',event)">
+  <div class="modal co-modal">
+    <button class="mclose" onclick="closeModal('coModal')"><i class="fas fa-times"></i></button>
+    <div class="mbody">
+      <div style="text-align:center;margin-bottom:1.2rem;">
+        <div style="font-size:2rem;margin-bottom:.4rem;">🛒</div>
+        <h2 style="font-size:1.35rem;font-weight:800;">Checkout</h2>
+      </div>
+      <div id="coItems" style="margin-bottom:1rem;"></div>
+      <div class="divider"></div>
+      <div class="fg"><label>Full Name</label><input type="text" id="coName" placeholder="Juan Dela Cruz"></div>
+      <div class="fg"><label>Delivery Address</label><input type="text" id="coAddr" placeholder="House No., Street, Barangay, City, Province"></div>
+      <div class="fg"><label>Payment Method</label>
+        <select id="coPay"><option>GCash</option><option>PayMaya</option><option>Credit/Debit Card</option><option>Cash on Delivery</option></select>
+      </div>
+      <div id="coTotal" style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;text-align:right;margin-bottom:.85rem;color:var(--accent);"></div>
+      <button class="btn-sub" onclick="placeOrder()"><i class="fas fa-check-circle"></i> Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="moverlay" id="revModal" onclick="closeOvl('revModal',event)">
+  <div class="modal rev-modal">
+    <button class="mclose" onclick="closeModal('revModal')"><i class="fas fa-times"></i></button>
+    <div class="mbody">
+      <div style="text-align:center;margin-bottom:1.1rem;">
+        <div style="font-size:2rem;margin-bottom:.4rem;">⭐</div>
+        <h2 style="font-size:1.25rem;font-weight:800;">Write a Review</h2>
+        <p style="color:var(--text2);font-size:.82rem;margin-top:.25rem;" id="revModalProduct"></p>
+      </div>
+      <div class="fg">
+        <label>Your Rating</label>
+        <div id="starPicker" style="display:flex;gap:.4rem;margin-top:.25rem;">
+          <span class="star-opt" data-v="1" onclick="setRating(1)" style="font-size:1.6rem;cursor:pointer;color:var(--border);transition:color .15s;">★</span>
+          <span class="star-opt" data-v="2" onclick="setRating(2)" style="font-size:1.6rem;cursor:pointer;color:var(--border);transition:color .15s;">★</span>
+          <span class="star-opt" data-v="3" onclick="setRating(3)" style="font-size:1.6rem;cursor:pointer;color:var(--border);transition:color .15s;">★</span>
+          <span class="star-opt" data-v="4" onclick="setRating(4)" style="font-size:1.6rem;cursor:pointer;color:var(--border);transition:color .15s;">★</span>
+          <span class="star-opt" data-v="5" onclick="setRating(5)" style="font-size:1.6rem;cursor:pointer;color:var(--border);transition:color .15s;">★</span>
+        </div>
+      </div>
+      <div class="fg"><label>Your Comment</label><textarea id="revComment" rows="4" placeholder="Tell others about this product..."></textarea></div>
+      <input type="hidden" id="revOrderId">
+      <button class="btn-sub" onclick="submitReview()"><i class="fas fa-paper-plane"></i> Submit Review</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="moverlay" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="mbody" style="text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:.6rem;" id="confirmIcon">⚠️</div>
+      <h3 style="margin-bottom:.5rem;" id="confirmTitle">Are you sure?</h3>
+      <p style="color:var(--text2);font-size:.86rem;margin-bottom:1.4rem;" id="confirmMsg">This action cannot be undone.</p>
+      <div style="display:flex;gap:.7rem;justify-content:center;">
+        <button class="btn-cancel" onclick="closeModal('confirmModal')" style="padding:.62rem 1.3rem;">Cancel</button>
+        <button class="btn-sub" id="confirmOkBtn" style="width:auto;padding:.62rem 1.6rem;" onclick="confirmAction()">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="siteFooter" style="display:none">
+  <div class="foot-in">
+    <div class="foot-grid">
+      <div class="foot-brand"><h3>A&R Computer Trading</h3><p>Your trusted online tech store in the Philippines. Quality products, unbeatable prices.</p></div>
+      <div class="foot-links"><h4>Shop</h4><ul><li><a onclick="showPage('products')">All Products</a></li><li><a onclick="showPage('cart')">Cart</a></li><li><a onclick="showPage('wishlist')">Wishlist</a></li></ul></div>
+      <div class="foot-links"><h4>Company</h4><ul><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('faqs')">FAQs</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="foot-links"><h4>Account</h4><ul><li><a onclick="openAuth('signin')">Sign In</a></li><li><a onclick="openAuth('signup')">Register</a></li><li><a onclick="showPage('profile')">My Profile</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><p>© 2026 A&R Computer Trading. All rights reserved.</p><p>Made with ❤️ in the Philippines</p></div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ================================================================
+// DATA
+// ================================================================
+const DB = {
+  categories: [
+    {id:1,name:'Laptops',icon:'💻'},
+    {id:2,name:'Desktops & Components',icon:'🖥️'},
+    {id:3,name:'Monitors',icon:'🖥'},
+    {id:4,name:'Peripherals',icon:'⌨️'},
+    {id:5,name:'Storage',icon:'💾'},
+    {id:6,name:'Networking',icon:'📡'},
+    {id:7,name:'Graphics Cards',icon:'🎮'},
+    {id:8,name:'RAM & Memory',icon:'🔧'},
+  ],
+  products: [
+    {id:1,name:'ASUS ROG Strix G15',cat:'Laptops',price:62999,oldPrice:68999,
+     images:['https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80','https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80'],
+     icon:'💻',specs:'AMD Ryzen 9 | 16GB RAM | RTX 4060',
+     desc:'Unleash gaming excellence with the ASUS ROG Strix G15. Built for extreme performance, this laptop handles any game you throw at it.',
+     dspecs:'Processor: AMD Ryzen 9 7945HX,RAM: 16GB DDR5 4800MHz,GPU: NVIDIA RTX 4060 8GB,Storage: 1TB NVMe SSD,Display: 15.6" FHD 144Hz IPS,OS: Windows 11 Home',
+     badge:'hot',featured:true,stock:15},
+    {id:2,name:'Samsung 970 EVO Plus 1TB',cat:'Storage',price:3299,oldPrice:4499,
+     images:['https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'],
+     icon:'💾',specs:'NVMe PCIe 3.0 | 3500MB/s Read | 3300MB/s Write',
+     desc:'Blazing fast SSD for your PC or laptop upgrade. Perfect for OS, games, and creative files.',
+     dspecs:'Capacity: 1TB,Interface: NVMe PCIe 3.0,Read: 3500 MB/s,Write: 3300 MB/s,Form Factor: M.2 2280,Warranty: 5 Years',
+     badge:'sale',featured:true,stock:42},
+    {id:3,name:'Logitech G502 X Plus',cat:'Peripherals',price:4999,oldPrice:null,
+     images:['https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&q=80','https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&q=80','https://images.unsplash.com/photo-1612822747323-5f2a2be48e9c?w=600&q=80'],
+     icon:'🖱️',specs:'26K DPI | LIGHTFORCE Hybrid | Wireless',
+     desc:'Legendary G502 reinvented with LIGHTFORCE hybrid optical-mechanical switches and LIGHTSPEED wireless.',
+     dspecs:'DPI: 100-25600,Wireless: LIGHTSPEED + Bluetooth,Battery Life: 130 hours,Weight: 106g,Scroll Wheel: Dual-mode hyper-fast,Profiles: 5',
+     badge:'new',featured:true,stock:28},
+    {id:4,name:'MSI MPG 271QRX 27"',cat:'Monitors',price:28999,oldPrice:32999,
+     images:['https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&q=80','https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=600&q=80','https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&q=80'],
+     icon:'🖥️',specs:'27" QHD | 360Hz | 1ms MPRT | IPS',
+     desc:'The MSI MPG 271QRX is a premium gaming monitor offering QHD resolution with ultra-high 360Hz refresh rate.',
+     dspecs:'Panel: IPS,Resolution: 2560x1440 QHD,Refresh Rate: 360Hz,Response Time: 1ms MPRT,HDR: DisplayHDR 600,Ports: 2x HDMI 2.1 + 1x DP 1.4',
+     badge:'hot',featured:true,stock:8},
+    {id:5,name:'Corsair Vengeance DDR5 32GB',cat:'RAM & Memory',price:7499,oldPrice:8999,
+     images:['https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&q=80','https://images.unsplash.com/photo-1562976540-1502c2145851?w=600&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'],
+     icon:'🔧',specs:'DDR5 | 6000MHz | CL36 | RGB',
+     desc:'High performance DDR5 memory for the latest Intel and AMD platforms.',
+     dspecs:'Capacity: 32GB (2x16GB),Speed: DDR5-6000,Latency: CL36,Voltage: 1.35V,RGB: Corsair iCUE,Compatibility: Intel XMP 3.0 & AMD EXPO',
+     badge:'sale',featured:false,stock:20},
+    {id:6,name:'TP-Link Archer AX6000',cat:'Networking',price:12999,oldPrice:null,
+     images:['https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=600&q=80','https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80','https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80'],
+     icon:'📡',specs:'WiFi 6 | 6000Mbps | 8x Gigabit LAN',
+     desc:'Next-gen WiFi 6 router with 6 Gbps combined speed. Handles 200+ devices without breaking a sweat.',
+     dspecs:'Standard: WiFi 6 (802.11ax),Speed: AX6000 (5952Mbps),Bands: Tri-Band,LAN Ports: 8x Gigabit,USB: 1x USB 3.0 + 1x USB 2.0,Antennas: 8 external',
+     badge:'',featured:false,stock:11},
+    {id:7,name:'ASUS TUF Gaming B650M-PLUS',cat:'Desktops & Components',price:9999,oldPrice:12499,
+     images:['https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=600&q=80','https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'],
+     icon:'🖥️',specs:'AM5 Socket | DDR5 | PCIe 5.0 | mATX',
+     desc:'Feature-rich microATX motherboard for AMD Ryzen 7000 series. Built tough with military-grade components.',
+     dspecs:'Socket: AM5,Chipset: AMD B650,Memory: 4x DDR5 DIMM (max 128GB),Form Factor: Micro-ATX,PCIe: PCIe 5.0 x16,Storage: 2x M.2 + 4x SATA',
+     badge:'sale',featured:false,stock:19},
+    {id:8,name:'Keychron K2 Pro Mechanical',cat:'Peripherals',price:3999,oldPrice:null,
+     images:['https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80','https://images.unsplash.com/photo-1595225476474-87563907a212?w=600&q=80','https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600&q=80'],
+     icon:'⌨️',specs:'75% Layout | Hot-swap | Bluetooth 5.1',
+     desc:'Compact wireless mechanical keyboard with aluminum frame, hot-swappable switches, and RGB backlighting.',
+     dspecs:'Layout: 75% (84 keys),Connection: Bluetooth 5.1 + USB-C,Switches: Gateron G Pro Brown (Hot-swap),Backlight: RGB,Battery: 4000mAh,OS: Mac & Windows',
+     badge:'new',featured:false,stock:35},
+    {id:9,name:'NVIDIA RTX 4070 Super',cat:'Graphics Cards',price:41999,oldPrice:44999,
+     images:['https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&q=80','https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=600&q=80','https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&q=80'],
+     icon:'🎮',specs:'12GB GDDR6X | DLSS 3 | Ada Lovelace',
+     desc:'The GeForce RTX 4070 SUPER delivers exceptional performance for 1440p and 4K gaming.',
+     dspecs:'Architecture: Ada Lovelace,VRAM: 12GB GDDR6X,CUDA Cores: 7168,Boost Clock: 2.475 GHz,TDP: 220W,Ports: 3x DP 1.4a + 1x HDMI 2.1',
+     badge:'hot',featured:false,stock:5},
+    {id:10,name:'WD Blue SN580 500GB',cat:'Storage',price:1799,oldPrice:2299,
+     images:['https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'],
+     icon:'💾',specs:'NVMe PCIe 4.0 | 4000MB/s | M.2 2280',
+     desc:'Affordable and fast NVMe SSD for everyday computing.',
+     dspecs:'Capacity: 500GB,Interface: NVMe PCIe 4.0,Read: 4000 MB/s,Write: 3600 MB/s,NAND: 3D TLC,Warranty: 5 Years',
+     badge:'sale',featured:false,stock:60},
+    {id:11,name:'Acer Predator Helios 16',cat:'Laptops',price:89999,oldPrice:95999,
+     images:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80','https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80','https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80'],
+     icon:'💻',specs:'Intel i9-13900HX | 32GB | RTX 4080',
+     desc:'Top-tier gaming laptop with Intel Core i9 and RTX 4080.',
+     dspecs:'Processor: Intel Core i9-13900HX,RAM: 32GB DDR5 4800MHz,GPU: NVIDIA RTX 4080 12GB,Storage: 2TB NVMe SSD,Display: 16" WQXGA 240Hz,OS: Windows 11 Home',
+     badge:'hot',featured:false,stock:4},
+    {id:12,name:'Logitech MX Master 3S',cat:'Peripherals',price:5499,oldPrice:null,
+     images:['https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&q=80','https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&q=80','https://images.unsplash.com/photo-1612822747323-5f2a2be48e9c?w=600&q=80'],
+     icon:'🖱️',specs:'8K DPI | MagSpeed Scroll | Quiet Clicks',
+     desc:'The most advanced master series mouse for creative professionals.',
+     dspecs:'Sensor: Darkfield High Precision,DPI: 200-8000,Scroll: MagSpeed Electromagnetic,Battery Life: 70 days,Connectivity: Logi Bolt + Bluetooth,Compatible: Windows / macOS / iPadOS',
+     badge:'new',featured:false,stock:22},
+  ],
+  users: [
+    {id:1,name:'Admin',email:'admin@ar.com',password:'admin123',role:'admin',status:'active',orders:[],joinYear:2026},
+    {id:2,name:'Juan Dela Cruz',email:'juan@email.com',password:'user123',role:'client',status:'active',orders:['ORD-001'],joinYear:2024},
+    {id:3,name:'Maria Santos',email:'maria@email.com',password:'user123',role:'client',status:'active',orders:['ORD-002'],joinYear:2024},
+  ],
+  orders: [
+    {id:'ORD-001',userId:2,items:[{pid:1,name:'ASUS ROG Strix G15',price:62999,qty:1}],total:62999,status:'Delivered',date:'2024-11-15',address:'123 Main St, Quezon City',payment:'GCash',reviewWritten:false},
+    {id:'ORD-002',userId:3,items:[{pid:3,name:'Logitech G502 X Plus',price:4999,qty:1},{pid:2,name:'Samsung 970 EVO Plus 1TB',price:3299,qty:1}],total:8298,status:'Shipped',date:'2024-11-20',address:'456 Rizal Ave, Manila',payment:'COD',reviewWritten:false},
+    {id:'ORD-003',userId:2,items:[{pid:4,name:'MSI MPG 271QRX',price:28999,qty:1}],total:28999,status:'Processing',date:'2024-11-25',address:'123 Main St, Quezon City',payment:'Credit/Debit Card',reviewWritten:false},
+  ],
+  reviews: [
+    {id:1,userId:2,name:'Juan Dela Cruz',product:'ASUS ROG Strix G15',comment:'Great quality products and fast shipping! My gaming PC arrived in perfect condition.',rating:5,date:'2024-11-16'},
+    {id:2,userId:3,name:'Maria Santos',product:'Logitech G502 X Plus',comment:'Best tech shop in the area. Very affordable prices and the staff is helpful.',rating:5,date:'2024-11-21'},
+    {id:3,userId:null,name:'Carlo Reyes',product:'NVIDIA RTX 4070 Super',comment:'Smooth ordering experience. Got my GPU in 2 days. Will definitely buy again!',rating:5,date:'2024-11-10'},
+    {id:4,userId:null,name:'Ana Lim',product:'Keychron K2 Pro',comment:'Good variety of products. Prices are competitive and customer service is responsive.',rating:4,date:'2024-11-08'},
+    {id:5,userId:null,name:'Robert Torres',product:'Samsung 970 EVO Plus',comment:'Legit products with genuine receipts. My SSD works perfectly. Highly recommended!',rating:5,date:'2024-11-05'},
+  ],
+  cart: [],
+  wishlist: [],
+  nextProdId: 13,
+  nextCatId: 9,
+  nextOrderNum: 4,
+  nextUserId: 4,
+  nextRevId: 6,
+};
+
+// ================================================================
+// STATE
+// ================================================================
+let currentUser = null;
+let modalProduct = null;
+let currentPg = 'home';
+let pendingConfirmFn = null;
+let selectedRating = 0;
+let checkoutItems = null; // null = use selected cart items
+
+// ================================================================
+// CONFIRM DIALOG
+// ================================================================
+function showConfirm(icon, title, msg, okLabel, okFn) {
+  document.getElementById('confirmIcon').textContent = icon;
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmOkBtn').textContent = okLabel;
+  pendingConfirmFn = okFn;
+  document.getElementById('confirmModal').classList.add('open');
+}
+function confirmAction() {
+  closeModal('confirmModal');
+  if (pendingConfirmFn) { pendingConfirmFn(); pendingConfirmFn = null; }
+}
+function confirmLogout() {
+  showConfirm('👋','Sign Out?','Are you sure you want to sign out?','Sign Out', doLogout);
+}
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+function goHome() {
+  if (currentUser && currentUser.role === 'admin') return;
+  document.querySelectorAll('.nl').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.nl').classList.add('active');
+  showPage('home');
+}
+function showPage(page, btn) {
+  if (currentUser && currentUser.role === 'admin') {
+    if (page !== 'admin') { showToast('Admin panel only. Please log out to browse as client.','e'); return; }
+  }
+  if (page === 'admin') {
+    if (!currentUser || currentUser.role !== 'admin') { showToast('Access denied.','e'); return; }
+  }
+  if ((page === 'profile' || page === 'cart' || page === 'wishlist') && !currentUser) {
+    openAuth('signin'); return;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if (!el) return;
+  el.classList.add('active');
+  currentPg = page;
+  document.querySelectorAll('.nl').forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('siteFooter').style.display = page==='admin'?'none':'block';
+  window.scrollTo(0,0);
+  if (page==='home')     renderHome();
+  if (page==='products') renderProducts();
+  if (page==='cart')     renderCart();
+  if (page==='wishlist') renderWishlist();
+  if (page==='faqs')     renderFAQs();
+  if (page==='profile')  renderProfile();
+  if (page==='admin')    renderAdmin();
+}
+
+// ================================================================
+// AUTH
+// ================================================================
+function openAuth(tab) { switchAuth(tab); document.getElementById('authModal').classList.add('open'); }
+function switchAuth(tab) {
+  document.getElementById('siTab').classList.toggle('active',tab==='signin');
+  document.getElementById('suTab').classList.toggle('active',tab==='signup');
+  document.getElementById('siForm').classList.toggle('active',tab==='signin');
+  document.getElementById('suForm').classList.toggle('active',tab==='signup');
+}
+function doSignIn() {
+  const email = document.getElementById('siEmail').value.trim();
+  const pass  = document.getElementById('siPass').value;
+  const user  = DB.users.find(u=>u.email===email && u.password===pass);
+  if (!user) return showToast('Invalid email or password.','e');
+  if (user.status==='blocked') return showToast('Your account has been blocked.','e');
+  currentUser = user;
+  closeModal('authModal');
+  updateNavUI();
+  showToast('Welcome back, '+user.name+'! 👋','s');
+  if (user.role==='admin') { showPage('admin'); }
+  else {
+    renderBadges();
+    // refresh current page so cart buttons update
+    if (currentPg==='home') renderHome();
+    else if (currentPg==='products') renderProducts();
+  }
+}
+function doSignUp() {
+  const name    = document.getElementById('suName').value.trim();
+  const email   = document.getElementById('suEmail').value.trim();
+  const pass    = document.getElementById('suPass').value;
+  const confirm = document.getElementById('suConfirm').value;
+  if (!name||!email||!pass) return showToast('Please fill all fields.','e');
+  if (pass.length<6) return showToast('Password must be at least 6 characters.','e');
+  if (pass!==confirm) return showToast('Passwords do not match.','e');
+  if (DB.users.find(u=>u.email===email)) return showToast('Email already registered.','e');
+  const yr = new Date().getFullYear();
+  const user = {id:DB.nextUserId++,name,email,password:pass,role:'client',status:'active',orders:[],joinYear:yr};
+  DB.users.push(user);
+  currentUser = user;
+  closeModal('authModal');
+  updateNavUI();
+  renderBadges();
+  // refresh page after signup
+  if (currentPg==='home') renderHome();
+  else if (currentPg==='products') renderProducts();
+  showToast('Account created! Welcome, '+name+'! 🎉','s');
+}
+function doLogout() {
+  currentUser = null;
+  DB.cart = [];
+  DB.wishlist = [];
+  updateNavUI();
+  renderBadges();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-home').classList.add('active');
+  currentPg='home';
+  document.getElementById('siteFooter').style.display='block';
+  document.querySelectorAll('.nl').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.nl').classList.add('active');
+  renderHome();
+  showToast('Signed out successfully.','i');
+}
+function updateNavUI() {
+  const isAdmin  = currentUser && currentUser.role==='admin';
+  const isClient = currentUser && currentUser.role==='client';
+  const isGuest  = !currentUser;
+  document.getElementById('clientNav').style.display    = isAdmin?'none':'flex';
+  document.getElementById('clientIcons').style.display  = isClient?'flex':'none';
+  document.getElementById('authNav').style.display      = isGuest?'block':'none';
+  document.getElementById('clientProfileNav').style.display = isClient?'flex':'none';
+  if (isClient) document.getElementById('profileNavName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('adminProfileNav').style.display = isAdmin?'flex':'none';
+}
+
+// ================================================================
+// HOME
+// ================================================================
+function renderHome() {
+  const fg = document.getElementById('featuredGrid');
+  const featured = DB.products.filter(p=>p.featured).slice(0,4);
+  fg.innerHTML = featured.length ? featured.map(p=>cardHTML(p)).join('') : '<p style="color:var(--text3);grid-column:1/-1;text-align:center;padding:2rem">No featured products set.</p>';
+  document.getElementById('reviewsGrid').innerHTML = DB.reviews.map(r=>`
+    <div class="rev-card">
+      <div class="rev-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <div class="rev-text">"${r.comment}"</div>
+      <div class="rev-author">
+        <div class="rev-av">${r.name.charAt(0)}</div>
+        <div><div class="rev-name">${r.name}</div><div class="rev-date">${r.product||''} · ${r.date}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+// ================================================================
+// PRODUCT CARD
+// ================================================================
+function thumbHTML(p) {
+  if (p.images && p.images.length) {
+    return `<img src="${p.images[0]}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onload="this.style.opacity=1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="emoji-thumb" style="display:none">${p.icon}</div>`;
+  }
+  return `<div class="emoji-thumb">${p.icon}</div>`;
+}
+function cardHTML(p) {
+  const wOn = DB.wishlist.includes(p.id);
+  const bdg = p.badge ? `<span class="pbadge badge-${p.badge}">${p.badge.toUpperCase()}</span>` : '';
+  const price = p.oldPrice
+    ? `<div class="pprice"><span class="old">₱${p.oldPrice.toLocaleString()}</span>₱${p.price.toLocaleString()}</div>`
+    : `<div class="pprice">₱${p.price.toLocaleString()}</div>`;
+  let cartBtn = '';
+  if (!currentUser)
+    cartBtn = `<button class="btn-cart locked" onclick="event.stopPropagation();openAuth('signin')"><i class="fas fa-lock"></i> Add to Cart</button>`;
+  else if (currentUser.role === 'client')
+    cartBtn = `<button class="btn-cart" onclick="event.stopPropagation();addCart(${p.id})"><i class="fas fa-cart-plus"></i> Add</button>`;
+  const wishBtn = (currentUser && currentUser.role === 'client')
+    ? `<button class="wbtn${wOn ? ' won' : ''}" onclick="event.stopPropagation();toggleWish(${p.id})" title="Wishlist"><i class="fas fa-heart"></i></button>` : '';
+  return `<div class="pcard" onclick="openProdModal(${p.id})"><div class="pcard-img">${thumbHTML(p)}${bdg}${wishBtn}</div><div class="pcard-body"><div class="pcat">${p.cat}</div><div class="pname">${p.name}</div><div class="pspecs">${p.specs}</div><div class="pfoot">${price}${cartBtn}</div></div></div>`;
+}
+
+// ================================================================
+// PRODUCTS PAGE
+// ================================================================
+function rebuildCatFilter() {
+  const el = document.getElementById('catFilter');
+  if (!el) return;
+  const cur = el.value;
+  el.innerHTML = '<option value="">All Categories</option>' +
+    DB.categories.map(c=>`<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+  el.value = cur;
+}
+function renderProducts() {
+  rebuildCatFilter();
+  let prods = [...DB.products];
+  const q   = (document.getElementById('prodSearch').value||'').toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  const srt = document.getElementById('sortFilter').value;
+  const pr  = document.getElementById('priceFilter').value;
+  if (q) prods = prods.filter(p=>
+    p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||
+    p.specs.toLowerCase().includes(q)||(p.desc&&p.desc.toLowerCase().includes(q)));
+  if (cat) prods = prods.filter(p=>p.cat===cat);
+  if (pr) { const [mn,mx]=pr.split('-').map(Number); prods=prods.filter(p=>p.price>=mn&&p.price<=mx); }
+  if (srt==='pa') prods.sort((a,b)=>a.price-b.price);
+  else if (srt==='pd') prods.sort((a,b)=>b.price-a.price);
+  else if (srt==='na') prods.sort((a,b)=>a.name.localeCompare(b.name));
+  else if (srt==='nd') prods.sort((a,b)=>b.name.localeCompare(a.name));
+  document.getElementById('resCnt').textContent=`Showing ${prods.length} product${prods.length!==1?'s':''}`;
+  const grid=document.getElementById('productGrid');
+  grid.innerHTML = prods.length
+    ? prods.map(p=>cardHTML(p)).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;color:var(--text3)"><i class="fas fa-search" style="font-size:2.5rem;display:block;margin-bottom:1rem"></i><h3>No products found</h3><p style="margin-top:.5rem">Try different search terms or filters.</p></div>`;
+}
+function heroGo() {
+  const q=document.getElementById('heroSearch').value.trim(); if(!q) return;
+  showPage('products');
+  setTimeout(()=>{ document.getElementById('prodSearch').value=q; renderProducts(); },60);
+}
+
+// ================================================================
+// PRODUCT MODAL
+// ================================================================
+function switchGalImg(url,el) {
+  const mi=document.getElementById('galMainImg');
+  mi.style.opacity='0';
+  setTimeout(()=>{ mi.src=url; mi.style.opacity='1'; },150);
+  document.querySelectorAll('.gthumb').forEach(t=>t.classList.remove('on'));
+  if(el) el.classList.add('on');
+}
+function openProdModal(id) {
+  const p=DB.products.find(x=>x.id===id); if(!p) return;
+  modalProduct=p;
+  const imgs=(p.images&&p.images.length)?p.images:[];
+  const wrap=document.getElementById('galMainWrap');
+  if(imgs.length){
+    wrap.innerHTML=`<img id="galMainImg" src="${imgs[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s;">`;
+  } else {
+    wrap.innerHTML=`<div class="gal-emoji">${p.icon}</div>`;
+  }
+  const gt=document.getElementById('galThumbs');
+  if(imgs.length>1){
+    gt.style.display='flex';
+    gt.innerHTML=imgs.map((url,i)=>`<div class="gthumb${i===0?' on':''}" onclick="switchGalImg('${url}',this)"><img src="${url}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`).join('');
+  } else { gt.style.display='none'; gt.innerHTML=''; }
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.name;
+  document.getElementById('mDesc').textContent=p.desc||'';
+  const sw=document.getElementById('mSpecsWrap');
+  if(p.dspecs){
+    document.getElementById('mSpecs').innerHTML=p.dspecs.split(',').map(s=>{
+      const ci=s.indexOf(':'); if(ci<0) return '';
+      return `<div class="spec-row"><span>${s.slice(0,ci).trim()}</span><span>${s.slice(ci+1).trim()}</span></div>`;
+    }).join('');
+    sw.style.display='block';
+  } else { sw.style.display='none'; }
+  document.getElementById('mPrice').innerHTML = p.oldPrice
+    ? `<span class="old">₱${p.oldPrice.toLocaleString()}</span>₱${p.price.toLocaleString()}`
+    : `₱${p.price.toLocaleString()}`;
+  const wb=document.getElementById('mWishBtn');
+  const cb=document.getElementById('mCartBtn');
+  const bb=document.getElementById('mCheckoutBtn');
+  if(currentUser&&currentUser.role==='client'){
+    wb.style.display='flex'; wb.style.color=DB.wishlist.includes(p.id)?'#ef4444':'';
+    cb.style.display='inline-flex'; bb.style.display='inline-flex';
+  } else if(!currentUser){
+    wb.style.display='none';
+    cb.innerHTML='<i class="fas fa-lock"></i> Sign In'; cb.style.display='inline-flex';
+    bb.style.display='none';
+  } else {
+    wb.style.display='none'; cb.style.display='none'; bb.style.display='none';
+  }
+  document.getElementById('prodModal').classList.add('open');
+}
+function cartFromModal() {
+  if(!currentUser){closeModal('prodModal');openAuth('signin');return;}
+  if(currentUser.role!=='client') return;
+  addCart(modalProduct.id);
+}
+function wishFromModal() {
+  if(!currentUser||currentUser.role!=='client') return;
+  toggleWish(modalProduct.id);
+  const wb=document.getElementById('mWishBtn');
+  wb.style.color=DB.wishlist.includes(modalProduct.id)?'#ef4444':'';
+}
+function cartAndCheckoutFromModal() {
+  if(!currentUser){closeModal('prodModal');openAuth('signin');return;}
+  if(currentUser.role!=='client') return;
+  addCart(modalProduct.id);
+  checkoutItems=[{id:modalProduct.id,qty:1}];
+  closeModal('prodModal');
+  openCheckout(checkoutItems);
+}
+
+// ================================================================
+// CART & WISHLIST
+// ================================================================
+function addCart(id) {
+  if(!currentUser||currentUser.role!=='client') return;
+  const ex=DB.cart.find(i=>i.id===id);
+  if(ex){ex.qty++;showToast('Quantity updated!','i');}
+  else{DB.cart.push({id,qty:1});showToast('Added to cart! 🛒','s');}
+  renderBadges();
+  if(currentPg==='cart') renderCart();
+}
+function toggleWish(id) {
+  if(!currentUser||currentUser.role!=='client') return;
+  const idx=DB.wishlist.indexOf(id);
+  if(idx===-1){DB.wishlist.push(id);showToast('Added to wishlist! ❤️','s');}
+  else{DB.wishlist.splice(idx,1);showToast('Removed from wishlist.','i');}
+  renderBadges();
+  if(currentPg==='products') renderProducts();
+  if(currentPg==='home') renderHome();
+  if(currentPg==='wishlist') renderWishlist();
+}
+function renderBadges() {
+  const cc=DB.cart.reduce((s,i)=>s+i.qty,0);
+  const cb=document.getElementById('cBadge'); cb.textContent=cc; cb.style.display=cc>0?'flex':'none';
+  const wc=DB.wishlist.length;
+  const wb=document.getElementById('wBadge'); wb.textContent=wc; wb.style.display=wc>0?'flex':'none';
+}
+function renderCart() {
+  const el=document.getElementById('cartContent');
+  if(!currentUser){el.innerHTML=emptyHTML('fas fa-lock','Sign in to view your cart','','<button class="btn-p" onclick="openAuth(\'signin\')">Sign In</button>');return;}
+  if(!DB.cart.length){el.innerHTML=emptyHTML('fas fa-shopping-cart','Your cart is empty','Browse products and add items.','<button class="btn-p" onclick="showPage(\'products\')">Shop Now</button>');return;}
+  const items=DB.cart.map(item=>{
+    const p=DB.products.find(x=>x.id===item.id); if(!p) return '';
+    const thumb=p.images&&p.images[0]
+      ?`<img src="${p.images[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+      :`<div class="ci-emoji">${p.icon}</div>`;
+    return `<div class="ci" id="ci-${p.id}">
+      <div class="ci-check"><input type="checkbox" id="chk-${p.id}" checked onchange="updateCartTotal()"></div>
+      <div class="ci-img">${thumb}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-cat">${p.cat}</div>
+        <div class="ci-price" id="ciprice-${p.id}">₱${(p.price*item.qty).toLocaleString()}</div>
+        <div class="qty-row">
+          <button class="qb" onclick="updQty(${p.id},-1)"><i class="fas fa-minus"></i></button>
+          <span class="qn" id="qn-${p.id}">${item.qty}</span>
+          <button class="qb" onclick="updQty(${p.id},1)"><i class="fas fa-plus"></i></button>
+          <button class="rm-btn" onclick="rmCart(${p.id})"><i class="fas fa-trash"></i> Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const sub=getSelectedTotal();
+  const ship=sub>0?(sub>=5000?0:199):0;
+  el.innerHTML=`<div class="cart-layout">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;">
+        <label style="display:flex;align-items:center;gap:.45rem;font-size:.84rem;cursor:pointer;">
+          <input type="checkbox" id="selectAll" checked onchange="toggleSelectAll(this.checked)" style="accent-color:var(--accent);width:16px;height:16px;">
+          Select All
+        </label>
+        <span style="font-size:.8rem;color:var(--text3)">${DB.cart.length} item${DB.cart.length!==1?'s':''} in cart</span>
+      </div>
+      <div class="cart-items-list">${items}</div>
+    </div>
+    <div class="cart-sum">
+      <h3>Order Summary</h3>
+      <div class="srow"><span>Selected Items</span><span id="sumItems">0</span></div>
+      <div class="srow"><span>Subtotal</span><span id="sumSub">₱0</span></div>
+      <div class="srow"><span>Shipping</span><span id="sumShip">₱199</span></div>
+      <div class="srow tot"><span>Total</span><span id="sumTot">₱0</span></div>
+      <button class="btn-co" id="checkoutBtn" onclick="proceedCheckout()"><i class="fas fa-lock"></i> Checkout Selected</button>
+      <div class="select-hint" id="selectHint">Select items above to checkout</div>
+    </div>
+  </div>`;
+  updateCartTotal();
+}
+function toggleSelectAll(checked) {
+  DB.cart.forEach(item=>{
+    const chk=document.getElementById('chk-'+item.id);
+    if(chk) chk.checked=checked;
+  });
+  updateCartTotal();
+}
+function getSelectedTotal() {
+  let sub=0;
+  DB.cart.forEach(item=>{
+    const chk=document.getElementById('chk-'+item.id);
+    if(chk&&chk.checked){
+      const p=DB.products.find(x=>x.id===item.id);
+      if(p) sub+=p.price*item.qty;
+    }
+  });
+  return sub;
+}
+function getSelectedItems() {
+  return DB.cart.filter(item=>{
+    const chk=document.getElementById('chk-'+item.id);
+    return chk&&chk.checked;
+  });
+}
+function updateCartTotal() {
+  const sel=getSelectedItems();
+  const sub=getSelectedTotal();
+  const ship=sub>0?(sub>=5000?0:199):0;
+  const tot=sub+ship;
+  const cnt=sel.reduce((s,i)=>s+i.qty,0);
+  const si=document.getElementById('sumItems');
+  const ss=document.getElementById('sumSub');
+  const sh=document.getElementById('sumShip');
+  const st=document.getElementById('sumTot');
+  const btn=document.getElementById('checkoutBtn');
+  const hint=document.getElementById('selectHint');
+  if(si) si.textContent=cnt+' item'+(cnt!==1?'s':'');
+  if(ss) ss.textContent='₱'+sub.toLocaleString();
+  if(sh) sh.textContent=ship===0?'FREE':'₱'+ship;
+  if(st) st.textContent='₱'+tot.toLocaleString();
+  if(btn){ btn.disabled=sel.length===0; }
+  if(hint) hint.style.display=sel.length===0?'block':'none';
+  // update selectAll checkbox
+  const all=document.getElementById('selectAll');
+  if(all) all.checked=DB.cart.length>0&&sel.length===DB.cart.length;
+}
+function updQty(id,d) {
+  const it=DB.cart.find(i=>i.id===id); if(!it) return;
+  it.qty+=d;
+  if(it.qty<=0){rmCart(id);return;}
+  const qn=document.getElementById('qn-'+id);
+  const cp=document.getElementById('ciprice-'+id);
+  const p=DB.products.find(x=>x.id===id);
+  if(qn) qn.textContent=it.qty;
+  if(cp&&p) cp.textContent='₱'+(p.price*it.qty).toLocaleString();
+  updateCartTotal(); renderBadges();
+}
+function rmCart(id) {
+  DB.cart=DB.cart.filter(i=>i.id!==id);
+  renderCart(); renderBadges();
+  showToast('Item removed.','i');
+}
+function renderWishlist() {
+  const el=document.getElementById('wishlistContent');
+  if(!currentUser){el.innerHTML=emptyHTML('fas fa-lock','Sign in to view your wishlist','','<button class="btn-p" onclick="openAuth(\'signin\')">Sign In</button>');return;}
+  if(!DB.wishlist.length){el.innerHTML=emptyHTML('fas fa-heart','Your wishlist is empty','Save products you love for later.','<button class="btn-p" onclick="showPage(\'products\')">Browse Products</button>');return;}
+  const prods=DB.wishlist.map(id=>DB.products.find(p=>p.id===id)).filter(Boolean);
+  el.innerHTML=`<div class="pgrid">${prods.map(p=>cardHTML(p)).join('')}</div>`;
+}
+function emptyHTML(icon,title,desc,btn) {
+  return `<div class="empty"><i class="${icon}"></i><h3>${title}</h3>${desc?`<p>${desc}</p>`:''} ${btn}</div>`;
+}
+
+// ================================================================
+// CHECKOUT
+// ================================================================
+function proceedCheckout() {
+  const sel=getSelectedItems();
+  if(!sel.length){showToast('Please select at least one item.','e');return;}
+  checkoutItems=sel;
+  openCheckout(sel);
+}
+function openCheckout(items) {
+  const sub=items.reduce((s,it)=>{const p=DB.products.find(x=>x.id===it.id);return s+(p?p.price*it.qty:0);},0);
+  const ship=sub>=5000?0:199;
+  document.getElementById('coName').value=currentUser.name;
+  document.getElementById('coAddr').value='';
+  document.getElementById('coItems').innerHTML=items.map(it=>{
+    const p=DB.products.find(x=>x.id===it.id);
+    return p?`<div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:.42rem;"><span>${p.name} ×${it.qty}</span><span style="font-weight:700;">₱${(p.price*it.qty).toLocaleString()}</span></div>`:'';
+  }).join('');
+  document.getElementById('coTotal').textContent=`Total: ₱${(sub+ship).toLocaleString()}`;
+  document.getElementById('coModal').classList.add('open');
+}
+function placeOrder() {
+  const name=document.getElementById('coName').value.trim();
+  const addr=document.getElementById('coAddr').value.trim();
+  const pay =document.getElementById('coPay').value;
+  if(!name||!addr) return showToast('Please fill in your name and address.','e');
+  const items=(checkoutItems||DB.cart).map(it=>{
+    const p=DB.products.find(x=>x.id===it.id);
+    return p?{pid:p.id,name:p.name,price:p.price,qty:it.qty}:null;
+  }).filter(Boolean);
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const oid='ORD-'+String(DB.nextOrderNum++).padStart(3,'0');
+  DB.orders.push({id:oid,userId:currentUser.id,items,total,status:'Processing',date:new Date().toISOString().split('T')[0],address:addr,payment:pay,reviewWritten:false,confirmedDelivered:false});
+  currentUser.orders.push(oid);
+  // Remove checked-out items from cart
+  if(checkoutItems){
+    const ids=checkoutItems.map(i=>i.id);
+    DB.cart=DB.cart.filter(i=>!ids.includes(i.id));
+  } else { DB.cart=[]; }
+  checkoutItems=null;
+  renderBadges();
+  closeModal('coModal');
+  showToast('Order '+oid+' placed! 🎉','s');
+  showPage('profile');
+}
+
+// ================================================================
+// FAQ
+// ================================================================
+const FAQS=[
+  {q:'How do I place an order?',a:'Browse our products, add items to your cart, and proceed to checkout. You need to be signed in to complete your purchase.'},
+  {q:'What payment methods do you accept?',a:'We accept GCash, PayMaya, Credit/Debit Cards (Visa, Mastercard), and Cash on Delivery (COD) for eligible areas.'},
+  {q:'How long does shipping take?',a:'Metro Manila deliveries take 1–3 business days. Provincial deliveries take 3–7 business days. Same-day delivery available in select areas.'},
+  {q:'Is free shipping available?',a:'Yes! Orders totaling ₱5,000 or more qualify for free shipping. Orders below ₱5,000 have a flat fee of ₱199.'},
+  {q:'What is your return and refund policy?',a:'We accept returns within 7 days of delivery for defective or incorrect items. Items must be unused and in original packaging. Contact support@arcomputer.ph.'},
+  {q:'Do products come with warranty?',a:'Yes, all products include the manufacturer\'s official warranty. Laptops typically carry 1–2 year warranties. Components vary by brand.'},
+  {q:'Can I track my order?',a:'Yes! You can check your order status in your Profile under Order History. Once shipped, a tracking number will be provided.'},
+  {q:'Are the products brand new?',a:'Absolutely. A&R Computer Trading sells only brand-new, original products with official receipts and manufacturer warranties.'},
+  {q:'Do you offer price matching?',a:'Yes! If you find the same product cheaper elsewhere, contact us with proof and we\'ll match or beat the price.'},
+];
+function renderFAQs() {
+  document.getElementById('faqContainer').innerHTML=FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">${f.q}<i class="fas fa-plus faq-ic"></i></div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFAQ(i){document.getElementById('faq'+i).classList.toggle('open');}
+
+// ================================================================
+// CONTACT
+// ================================================================
+function sendContact(){
+  const n=document.getElementById('cName').value.trim();
+  const e=document.getElementById('cEmail').value.trim();
+  const m=document.getElementById('cMsg').value.trim();
+  if(!n||!e||!m) return showToast('Please fill all required fields.','e');
+  document.getElementById('cName').value='';document.getElementById('cEmail').value='';document.getElementById('cMsg').value='';
+  showToast('Message sent! We\'ll reply within 24 hours. ✉️','s');
+}
+
+// ================================================================
+// PROFILE
+// ================================================================
+function renderProfile(){
+  if(!currentUser||currentUser.role!=='client') return;
+  document.getElementById('profHd').innerHTML=`
+    <div class="prof-av">${currentUser.name.charAt(0)}</div>
+    <div class="prof-info"><h2>${currentUser.name}</h2><p>${currentUser.email} · Member since ${currentUser.joinYear||new Date().getFullYear()}</p></div>`;
+  renderOrders();
+  document.getElementById('infoContent').innerHTML=`
+    <div class="aform" style="max-width:460px">
+      <h3>Personal Information</h3>
+      <div class="fg"><label>Full Name</label><input type="text" id="piName" value="${currentUser.name}"></div>
+      <div class="fg"><label>Email</label><input type="email" value="${currentUser.email}" readonly style="opacity:.5;cursor:not-allowed"></div>
+      <button class="btn-add" style="margin-top:.35rem" onclick="savePI()"><i class="fas fa-save"></i> Save Changes</button>
+    </div>`;
+}
+function renderOrders(){
+  const orders=DB.orders.filter(o=>o.userId===currentUser.id).slice().reverse();
+  const el=document.getElementById('ordersContent');
+  if(!orders.length){el.innerHTML=emptyHTML('fas fa-shopping-bag','No orders yet','Start shopping to see your orders here.','<button class="btn-p" onclick="showPage(\'products\')">Shop Now</button>');return;}
+  el.innerHTML=orders.map(o=>{
+    const cls={Processing:'s-proc',Shipped:'s-ship',Delivered:'s-del',Cancelled:'s-can'}[o.status]||'s-proc';
+    let actionBtns='';
+    // Client can confirm delivery if status is Shipped
+    if(o.status==='Shipped'&&!o.confirmedDelivered){
+      actionBtns+=`<button class="btn-confirm-del" onclick="confirmDelivery('${o.id}')"><i class="fas fa-check"></i> Confirm Received</button>`;
+    }
+    // Client can write review if delivered and not yet reviewed
+    if(o.status==='Delivered'&&!o.reviewWritten){
+      actionBtns+=`<button class="btn-write-rev" onclick="openReviewModal('${o.id}')"><i class="fas fa-star"></i> Write a Review</button>`;
+    }
+    if(o.status==='Delivered'&&o.reviewWritten){
+      actionBtns+=`<span style="font-size:.75rem;color:var(--success);display:inline-flex;align-items:center;gap:.3rem;margin-top:.5rem"><i class="fas fa-check-circle"></i> Review submitted</span>`;
+    }
+    return `<div class="ocard">
+      <div class="ohd"><div class="oid">${o.id}</div><span class="ostatus ${cls}">${o.status}</span></div>
+      <div class="oitems">${o.items.map(i=>`${i.name} ×${i.qty}`).join(', ')}</div>
+      <div class="ofooter">
+        <div>
+          <div style="font-size:.77rem;color:var(--text3)">${o.date} · ${o.payment}</div>
+          <div class="oaddr"><i class="fas fa-map-marker-alt" style="color:var(--accent);font-size:.68rem"></i>${o.address||'No address'}</div>
+        </div>
+        <div class="otot">₱${o.total.toLocaleString()}</div>
+      </div>
+      ${actionBtns?`<div style="margin-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;">${actionBtns}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function confirmDelivery(oid){
+  showConfirm('📦','Confirm Delivery?','Did you receive your order in good condition?','Yes, I received it',()=>{
+    const o=DB.orders.find(x=>x.id===oid); if(!o) return;
+    o.status='Delivered'; o.confirmedDelivered=true;
+    showToast('Order marked as delivered! You can now write a review.','s');
+    renderOrders();
+    renderAdminDash();
+  });
+}
+function savePI(){
+  const n=document.getElementById('piName').value.trim(); if(!n) return;
+  currentUser.name=n;
+  document.getElementById('profileNavName').textContent=n.split(' ')[0];
+  document.getElementById('profHd').querySelector('h2').textContent=n;
+  document.getElementById('profHd').querySelector('.prof-av').textContent=n.charAt(0);
+  showToast('Profile updated!','s');
+}
+function switchPTab(tab,btn){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tcontent').forEach(t=>t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+// ================================================================
+// REVIEW
+// ================================================================
+function openReviewModal(oid){
+  const o=DB.orders.find(x=>x.id===oid); if(!o) return;
+  selectedRating=0;
+  document.getElementById('revOrderId').value=oid;
+  document.getElementById('revComment').value='';
+  document.getElementById('revModalProduct').textContent='Order: '+oid+' — '+o.items.map(i=>i.name).join(', ');
+  document.querySelectorAll('.star-opt').forEach(s=>s.style.color='var(--border)');
+  document.getElementById('revModal').classList.add('open');
+}
+function setRating(v){
+  selectedRating=v;
+  document.querySelectorAll('.star-opt').forEach(s=>{
+    s.style.color=parseInt(s.dataset.v)<=v?'var(--accent3)':'var(--border)';
+  });
+}
+function submitReview(){
+  if(!selectedRating) return showToast('Please select a rating.','e');
+  const comment=document.getElementById('revComment').value.trim();
+  if(!comment) return showToast('Please write a comment.','e');
+  const oid=document.getElementById('revOrderId').value;
+  const o=DB.orders.find(x=>x.id===oid); if(!o) return;
+  const prodName=o.items.map(i=>i.name).join(', ');
+  DB.reviews.push({id:DB.nextRevId++,userId:currentUser.id,name:currentUser.name,product:prodName,comment,rating:selectedRating,date:new Date().toISOString().split('T')[0]});
+  o.reviewWritten=true;
+  closeModal('revModal');
+  showToast('Review submitted! Thank you 🌟','s');
+  renderOrders();
+  if(currentPg==='home') renderHome();
+}
+
+// ================================================================
+// ADMIN
+// ================================================================
+function renderAdmin(){
+  renderAdminDash();
+  renderAdminProducts();
+  renderAdminCats();
+  renderAdminOrders();
+  renderAdminUsers();
+  renderAdminRevs();
+  populateCatSelects();
+}
+function switchAdmin(sec,el){
+  document.querySelectorAll('.asec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sbi').forEach(i=>i.classList.remove('active'));
+  document.getElementById('asec-'+sec).classList.add('active');
+  if(el) el.classList.add('active');
+}
+function renderAdminDash(){
+  const rev=DB.orders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('adminStats').innerHTML=`
+    <div class="scard"><div class="scard-lbl">Total Products</div><div class="scard-val">${DB.products.length}</div><div class="scard-ch">All categories</div></div>
+    <div class="scard"><div class="scard-lbl">Total Orders</div><div class="scard-val">${DB.orders.length}</div><div class="scard-ch">${DB.orders.filter(o=>o.status==='Processing').length} processing</div></div>
+    <div class="scard"><div class="scard-lbl">Total Revenue</div><div class="scard-val">₱${(rev/1000).toFixed(1)}K</div><div class="scard-ch">All time</div></div>
+    <div class="scard"><div class="scard-lbl">Registered Users</div><div class="scard-val">${DB.users.filter(u=>u.role!=='admin').length}</div><div class="scard-ch">Active clients</div></div>`;
+  document.getElementById('dashOrdersTbody').innerHTML=DB.orders.slice().reverse().slice(0,5).map(o=>{
+    const u=DB.users.find(x=>x.id===o.userId);
+    const cls={Processing:'s-proc',Shipped:'s-ship',Delivered:'s-del',Cancelled:'s-can'}[o.status]||'s-proc';
+    return `<tr><td>${o.id}</td><td>${u?u.name:'—'}</td><td>${o.items.length} item(s)</td><td>₱${o.total.toLocaleString()}</td><td><span class="ostatus ${cls}">${o.status}</span></td><td>${o.date}</td></tr>`;
+  }).join('');
+}
+function populateCatSelects(){
+  const opts='<option value="">Select Category</option>'+DB.categories.map(c=>`<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+  document.getElementById('ap-cat').innerHTML=opts;
+  rebuildCatFilter();
+}
+function renderAdminProducts(){
+  document.getElementById('prodCount').textContent=DB.products.length;
+  const q=(document.getElementById('adminProdSearch').value||'').toLowerCase();
+  let prods=DB.products;
+  if(q) prods=prods.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+  document.getElementById('adminProdTbody').innerHTML=prods.map(p=>{
+    const thumb=p.images&&p.images[0]
+      ?`<img src="${p.images[0]}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;display:block;">`
+      :`<span style="font-size:1.5rem">${p.icon}</span>`;
+    return `<tr>
+      <td>${thumb}</td><td>${p.name}</td><td><span class="tag">${p.cat}</span></td>
+      <td>₱${p.price.toLocaleString()}</td><td>${p.stock}</td>
+      <td>${p.badge?`<span class="pbadge badge-${p.badge}" style="position:static;display:inline-block">${p.badge}</span>`:'—'}</td>
+      <td>${p.featured?'<i class="fas fa-check" style="color:var(--success)"></i>':'—'}</td>
+      <td><div class="tact">
+        <button class="tb tb-e" onclick="editProd(${p.id})"><i class="fas fa-edit"></i> Edit</button>
+        <button class="tb tb-d" onclick="delProd(${p.id})"><i class="fas fa-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function saveProduct(){
+  const name=document.getElementById('ap-name').value.trim();
+  const cat=document.getElementById('ap-cat').value;
+  const price=parseFloat(document.getElementById('ap-price').value);
+  const op=parseFloat(document.getElementById('ap-oldprice').value)||null;
+  const stock=parseInt(document.getElementById('ap-stock').value)||0;
+  const badge=document.getElementById('ap-badge').value;
+  const imgsRaw=document.getElementById('ap-images').value.trim();
+  const images=imgsRaw?imgsRaw.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3):[];
+  const icon=document.getElementById('ap-icon').value.trim()||'📦';
+  const specs=document.getElementById('ap-specs').value.trim();
+  const desc=document.getElementById('ap-desc').value.trim();
+  const dspecs=document.getElementById('ap-dspecs').value.trim();
+  const featured=document.getElementById('ap-feat').value==='true';
+  const eid=parseInt(document.getElementById('ap-id').value);
+  if(!name||!cat||!price) return showToast('Name, category, and price are required.','e');
+  if(eid){
+    const p=DB.products.find(x=>x.id===eid);
+    if(p) Object.assign(p,{name,cat,price,oldPrice:op,stock,badge,images,icon,specs,desc,dspecs,featured});
+    showToast('Product updated!','s');
+  } else {
+    DB.products.push({id:DB.nextProdId++,name,cat,price,oldPrice:op,stock,badge,images,icon,specs,desc,dspecs,featured});
+    showToast('Product added!','s');
+  }
+  cancelEditProduct();
+  renderAdminProducts();
+  populateCatSelects();
+}
+function editProd(id){
+  const p=DB.products.find(x=>x.id===id); if(!p) return;
+  document.getElementById('ap-name').value=p.name;
+  document.getElementById('ap-cat').value=p.cat;
+  document.getElementById('ap-price').value=p.price;
+  document.getElementById('ap-oldprice').value=p.oldPrice||'';
+  document.getElementById('ap-stock').value=p.stock;
+  document.getElementById('ap-badge').value=p.badge||'';
+  document.getElementById('ap-images').value=(p.images||[]).join(', ');
+  document.getElementById('ap-icon').value=p.icon;
+  document.getElementById('ap-specs').value=p.specs;
+  document.getElementById('ap-desc').value=p.desc||'';
+  document.getElementById('ap-dspecs').value=p.dspecs||'';
+  document.getElementById('ap-feat').value=String(p.featured);
+  document.getElementById('ap-id').value=p.id;
+  document.getElementById('prodFormTitle').textContent='Edit Product';
+  document.getElementById('prodSaveLbl').textContent='Update Product';
+  document.getElementById('prodCancelBtn').style.display='inline-flex';
+  document.getElementById('prodFormWrap').scrollIntoView({behavior:'smooth'});
+  switchAdmin('products');
+}
+function cancelEditProduct(){
+  ['ap-name','ap-cat','ap-price','ap-oldprice','ap-stock','ap-badge','ap-images','ap-icon','ap-specs','ap-desc','ap-dspecs','ap-id'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('ap-feat').value='false';
+  document.getElementById('prodFormTitle').textContent='Add New Product';
+  document.getElementById('prodSaveLbl').textContent='Add Product';
+  document.getElementById('prodCancelBtn').style.display='none';
+}
+function delProd(id){
+  showConfirm('🗑️','Delete Product?','This product will be permanently removed.','Delete',()=>{
+    DB.products=DB.products.filter(p=>p.id!==id);
+    DB.cart=DB.cart.filter(i=>i.id!==id);
+    DB.wishlist=DB.wishlist.filter(i=>i!==id);
+    renderAdminProducts(); renderBadges();
+    showToast('Product deleted.','i');
+  });
+}
+function renderAdminCats(){
+  document.getElementById('adminCatTbody').innerHTML=DB.categories.map(c=>{
+    const cnt=DB.products.filter(p=>p.cat===c.name).length;
+    return `<tr><td style="font-size:1.4rem">${c.icon}</td><td>${c.name}</td><td>${cnt}</td>
+      <td><button class="tb tb-d" onclick="delCat(${c.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  }).join('');
+}
+function saveCategory(){
+  const name=document.getElementById('ac-name').value.trim();
+  const icon=document.getElementById('ac-icon').value.trim()||'📦';
+  if(!name) return showToast('Category name required.','e');
+  if(DB.categories.find(c=>c.name.toLowerCase()===name.toLowerCase())) return showToast('Category already exists.','e');
+  DB.categories.push({id:DB.nextCatId++,name,icon});
+  document.getElementById('ac-name').value='';document.getElementById('ac-icon').value='';
+  renderAdminCats(); populateCatSelects();
+  showToast('Category added!','s');
+}
+function delCat(id){
+  showConfirm('🗑️','Delete Category?','Products in this category will remain but without a category.','Delete',()=>{
+    DB.categories=DB.categories.filter(c=>c.id!==id);
+    renderAdminCats(); populateCatSelects();
+    showToast('Category deleted.','i');
+  });
+}
+function renderAdminOrders(){
+  document.getElementById('orderCount').textContent=DB.orders.length;
+  const q=(document.getElementById('orderSearch').value||'').toLowerCase();
+  const sf=document.getElementById('orderStatusFilter').value;
+  let orders=[...DB.orders].reverse();
+  if(q) orders=orders.filter(o=>{
+    const u=DB.users.find(x=>x.id===o.userId);
+    return o.id.toLowerCase().includes(q)||(u&&u.name.toLowerCase().includes(q));
+  });
+  if(sf) orders=orders.filter(o=>o.status===sf);
+  document.getElementById('adminOrdersTbody').innerHTML=orders.map(o=>{
+    const u=DB.users.find(x=>x.id===o.userId);
+    const cls={Processing:'s-proc',Shipped:'s-ship',Delivered:'s-del',Cancelled:'s-can'}[o.status]||'s-proc';
+    return `<tr>
+      <td>${o.id}</td><td>${u?u.name:'—'}</td>
+      <td style="max-width:170px;font-size:.77rem">${o.items.map(i=>`${i.name} ×${i.qty}`).join('<br>')}</td>
+      <td>₱${o.total.toLocaleString()}</td>
+      <td>
+        <select class="status-sel" onchange="updOrderStatus('${o.id}',this.value)">
+          ${['Processing','Shipped','Delivered','Cancelled'].map(s=>`<option value="${s}"${o.status===s?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td style="font-size:.76rem;color:var(--text2);max-width:150px">${o.address||'—'}</td>
+      <td>${o.date}</td>
+      <td><button class="tb tb-d" onclick="delOrder('${o.id}')"><i class="fas fa-trash"></i></button></td>
+    </tr>`;
+  }).join('');
+}
+function updOrderStatus(id,status){
+  const o=DB.orders.find(x=>x.id===id); if(!o) return;
+  o.status=status;
+  // Re-render the row's status badge by re-rendering table
+  renderAdminOrders();
+  renderAdminDash();
+  showToast('Order '+id+' updated to '+status+'.','s');
+}
+function delOrder(id){
+  showConfirm('🗑️','Delete Order?','This order will be permanently removed.','Delete',()=>{
+    DB.orders=DB.orders.filter(o=>o.id!==id);
+    renderAdminOrders(); renderAdminDash();
+    showToast('Order deleted.','i');
+  });
+}
+function renderAdminUsers(){
+  const clients=DB.users.filter(u=>u.role!=='admin');
+  document.getElementById('userCount').textContent=clients.length;
+  document.getElementById('adminUsersTbody').innerHTML=clients.map(u=>`
+    <tr>
+      <td>${u.name}</td><td>${u.email}</td><td><span class="tag">${u.role}</span></td>
+      <td><span class="ostatus ${u.status==='active'?'s-del':'s-can'}">${u.status}</span></td>
+      <td>${u.orders.length}</td>
+      <td><div class="tact">
+        <button class="tb ${u.status==='active'?'tb-d':'tb-e'}" onclick="toggleBlock(${u.id})">${u.status==='active'?'Block':'Unblock'}</button>
+        <button class="tb tb-d" onclick="delUser(${u.id})"><i class="fas fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+function toggleBlock(id){
+  const u=DB.users.find(x=>x.id===id); if(!u) return;
+  u.status=u.status==='active'?'blocked':'active';
+  renderAdminUsers(); showToast('User '+u.status+'.','i');
+}
+function delUser(id){
+  showConfirm('🗑️','Delete User?','This user will be permanently removed.','Delete',()=>{
+    DB.users=DB.users.filter(u=>u.id!==id);
+    renderAdminUsers(); renderAdminDash();
+    showToast('User deleted.','i');
+  });
+}
+function renderAdminRevs(){
+  document.getElementById('adminRevTbody').innerHTML=DB.reviews.map(r=>`
+    <tr>
+      <td>${r.name}</td>
+      <td style="font-size:.77rem;color:var(--text2);max-width:140px">${r.product||'—'}</td>
+      <td style="max-width:240px;font-size:.77rem">${r.comment}</td>
+      <td style="color:var(--accent3)">${'★'.repeat(r.rating)}</td>
+      <td>${r.date}</td>
+      <td><button class="tb tb-d" onclick="delRev(${r.id})"><i class="fas fa-trash"></i></button></td>
+    </tr>`).join('');
+}
+function delRev(id){
+  showConfirm('🗑️','Remove Review?','This review will be permanently removed.','Remove',()=>{
+    DB.reviews=DB.reviews.filter(r=>r.id!==id);
+    renderAdminRevs();
+    if(currentPg==='home') renderHome();
+    showToast('Review removed.','i');
+  });
+}
+
+// ================================================================
+// MODALS
+// ================================================================
+function closeOvl(id,e){if(e.target.id===id) closeModal(id);}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// ================================================================
+// TOAST
+// ================================================================
+function showToast(msg,type='i'){
+  const icons={s:'fas fa-check-circle',e:'fas fa-exclamation-circle',i:'fas fa-info-circle'};
+  const t=document.createElement('div');
+  t.className='toast '+type;
+  t.innerHTML=`<i class="${icons[type]||icons.i}"></i> ${msg}`;
+  document.getElementById('toastWrap').appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3200);
+}
+
+// ================================================================
+// LOGO IMAGE — drop your image URL here or leave as placeholder
+
+// ================================================================
+// INIT
+// ================================================================
+window.addEventListener('DOMContentLoaded',()=>{
+  updateNavUI();
+  renderHome();
+  renderFAQs();
+  rebuildCatFilter();
+});
+</script>
+</body>
+</html>
